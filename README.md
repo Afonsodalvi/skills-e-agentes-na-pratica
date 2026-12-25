@@ -4,11 +4,11 @@ Projetos das dez aulas de skills e agentes do curso **Agentes de IA sem Mistéri
 
 | Aula | Projeto | Pasta |
 |---|---|---|
-| SK.01 | **Examine antes de instalar.** Um laudo para decidir se uma skill entra ou não no seu projeto. | [sk01-laudo](sk01-laudo) |
-| SK.02 | **Qual embalagem vale mais.** Um comparador de preço por quilo ou litro, antes e depois da skill de interface. | [sk02-comparador](sk02-comparador) |
+| SK.01 | **Estrela não é laudo.** Um laudo para decidir se uma skill entra ou não no seu projeto. | [sk01-laudo](sk01-laudo) |
+| SK.02 | **Mesma conta, outra tela.** Um comparador de preço por quilo ou litro, antes e depois da skill de interface. | [sk02-comparador](sk02-comparador) |
 | SK.03 | **A inflação não se soma.** Uma planilha que corrige um valor pelo IPCA. | [sk03-ipca](sk03-ipca) |
 | SK.04 | **Quem ficou de fazer o quê.** Uma tabela de tarefas com dono, prazo e página. | [sk04-ata](sk04-ata) |
-| SK.05 | **A estratégia que ganhava demais.** Um teste que tenta derrubar uma regra de câmbio. | [sk05-cambio](sk05-cambio) |
+| SK.05 | **Quem espia sempre ganha.** Um teste que tenta derrubar uma regra de câmbio. | [sk05-cambio](sk05-cambio) |
 | SK.06 | **O vigia de preço.** Um vigia que lê uma página por dia e só avisa quando a oferta serve. | [sk06-vigia](sk06-vigia) |
 | SK.07 | **Seis links, uma prova.** Um dossiê que separa quem mediu de quem repetiu. | [sk07-dossie](sk07-dossie) |
 | SK.08 | **A peça apanha aqui dentro.** Uma matriz de revisão e um conferidor de citações. | [sk08-redator](sk08-redator) |

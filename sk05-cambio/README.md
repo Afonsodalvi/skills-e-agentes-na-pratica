@@ -1,4 +1,4 @@
-# SK.05 · A estratégia que ganhava demais
+# SK.05 · Quem espia sempre ganha
 
 Um teste que tenta derrubar uma regra de câmbio.
 

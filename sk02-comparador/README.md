@@ -1,4 +1,4 @@
-# SK.02 · Qual embalagem vale mais
+# SK.02 · Mesma conta, outra tela
 
 Um comparador de preço por quilo ou litro, antes e depois da skill de interface.
 

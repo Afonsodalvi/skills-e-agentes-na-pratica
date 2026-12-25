@@ -1,4 +1,4 @@
-# SK.01 · Examine antes de instalar
+# SK.01 · Estrela não é laudo
 
 Um laudo para decidir se uma skill entra ou não no seu projeto.
 

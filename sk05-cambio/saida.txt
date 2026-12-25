@@ -1,0 +1,7 @@
+arquivo f7856c5c62f69c5d | 505 cotações | 2024-01-02 a 2025-12-31
+                                   resultado  trocas  maior queda
+Espiando o preço do dia               20.60%      34       -3.60%
+Regra honesta, sem custo              -9.26%      34      -11.06%
+Regra honesta, custo de 0,10%        -12.29%      34      -13.95%
+Dólar o ano todo, sem custo          -11.14%       2
+Dólar o ano todo, custo de 0,10%     -11.32%       2

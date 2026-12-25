@@ -1,0 +1,27 @@
+{
+  "peca": "desafio.md",
+  "autos": [
+    "fonte.txt"
+  ],
+  "citacoes": [
+    {
+      "pagina_peca": null,
+      "texto": "todas as despesas com o serviço postal para a devolução do produto",
+      "fragmentos": [
+        "todas as despesas com o serviço postal para a devolução do produto"
+      ],
+      "status": "literal",
+      "onde": [
+        {
+          "arquivo": "fonte.txt",
+          "pagina": null
+        }
+      ],
+      "texto_da_fonte": null,
+      "semelhanca": null,
+      "em_parte": false,
+      "externa_provavel": false
+    }
+  ],
+  "frases_absolutas": []
+}

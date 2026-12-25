@@ -1,0 +1,58 @@
+{
+  "peca": "teste.md",
+  "autos": [
+    "fonte.txt"
+  ],
+  "citacoes": [
+    {
+      "pagina_peca": null,
+      "texto": "todas as despesas com o serviço postal para a devolução do produto",
+      "fragmentos": [
+        "todas as despesas com o serviço postal para a devolução do produto"
+      ],
+      "status": "literal",
+      "onde": [
+        {
+          "arquivo": "fonte.txt",
+          "pagina": null
+        }
+      ],
+      "texto_da_fonte": null,
+      "semelhanca": null,
+      "em_parte": false,
+      "externa_provavel": false
+    },
+    {
+      "pagina_peca": null,
+      "texto": "todas as despesas com o serviço postal para a troca do produto",
+      "fragmentos": [
+        "todas as despesas com o serviço postal para a troca do produto"
+      ],
+      "status": "quase",
+      "onde": [
+        {
+          "arquivo": "fonte.txt",
+          "pagina": null
+        }
+      ],
+      "texto_da_fonte": "…trecho não representa os autos completos. todas as despesas com o serviço postal para a devolução do produto, quantia esta que…",
+      "semelhanca": 0.92,
+      "em_parte": false,
+      "externa_provavel": false
+    },
+    {
+      "pagina_peca": null,
+      "texto": "qualquer troca em loja física dá direito automático à postagem gratuita",
+      "fragmentos": [
+        "qualquer troca em loja física dá direito automático à postagem gratuita"
+      ],
+      "status": "nao_localizado",
+      "onde": [],
+      "texto_da_fonte": null,
+      "semelhanca": null,
+      "em_parte": false,
+      "externa_provavel": false
+    }
+  ],
+  "frases_absolutas": []
+}

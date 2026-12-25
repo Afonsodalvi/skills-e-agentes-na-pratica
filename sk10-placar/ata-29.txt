@@ -1,0 +1,24 @@
+COMITÊ CENTRAL DE GOVERNANÇA DE DADOS (CCGD) · 29ª REUNIÃO ORDINÁRIA · 09/04/2026
+Trechos copiados da ata pública, processo SEI 19974.000484/2026-55. Nomes de pessoas trocados pelo órgão.
+Fonte: https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/governancadedados/arquivos/ccgd/Atada29ReuniodoCCGD09042026.pdf
+
+[página 2] PAUTA 1
+- A Secretaria de Governo Digital apresentou o Responsável ativo da criança e do adolescente, possível registro de referência a ser instituído pelo comitê.
+- Versionamento & cronograma: V1 (out/2025), V2 (jan/2026) e V3 prevista para abril/2026; API já disponível e cadastrada no Conecta.
+ENCAMINHAMENTOS SUGERIDOS:
+- enviar apresentação aos membros do CCGD;
+- membro do comitê poderá solicitar reunião técnica caso surjam dúvidas técnicas/jurídicas.
+[página 2] PAUTA 2
+- Registro de referência, pessoa com deficiência (MDHC).
+- quando o tema avançar, será trazido novamente ao comitê para desdobramento normativo para alteração da resolução do registro de referência.
+[página 3] PAUTA 3, competência do CCGD para resolver controvérsias de compartilhamento de dados
+- Sugestões: construir processo formal com prazos, critérios e previsão de consulta à AGU; prever possibilidade de instância recursal ou encaminhamento jurídico; e estruturar processo operacional para evitar gargalos e decisões "por omissão". O assunto deve retornar ao comitê.
+[página 3] PAUTA 4
+- Decreto de Governança de Dados
+- Status: decreto na Casa Civil; texto considerado consolidado após sucessivas reuniões (nov/2025-abr/2026).
+- Prazos e expectativa: Secretaria estima possibilidade de publicação no melhor cenário até final de abril; porém a publicação depende de trâmite interno e articulação política na Casa Civil.
+- Secretaria Executiva do comitê irá compartilhar última minuta do Decreto
+[página 3] ENCAMINHAMENTOS FINAIS
+- Disponibilização documentação técnica da V3 da base do responsável para os membros do CCGD para análise - canal do CCGD (Teams) - caráter reservado do documento preparatório.
+- Secretaria Executiva do CCGD: reativar canal Teams do CCGD.
+- A PRÓXIMA REUNIÃO ORDINÁRIA ESTÁ MARCADA PARA 18/06/2026.

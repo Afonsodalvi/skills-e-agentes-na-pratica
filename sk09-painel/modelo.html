@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pix no Espírito Santo, por município</title>
+<style>
+:root{--t:#0E5A66;--tx:#112E3A;--s:#56676F;--f:#F4F6F5;--l:#D5EC80;--r:#B3391B}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--tx);font:16px/1.45 Inter,system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:18px 20px 40px}h1{font-size:25px;margin:0 0 2px;letter-spacing:-.02em}
+.sub{color:var(--s);font-size:14px;margin:0}.topo{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.cx{background:#fff;border:1px solid #DDE4E2;border-radius:12px;padding:14px 18px}
+.k{display:grid;grid-template-columns:1.5fr 1fr 1.5fr;gap:12px;margin:12px 0}.k b{display:block;font-size:27px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.k span{font-size:13px;color:var(--s)}button,.arq{min-height:44px;padding:9px 16px;border-radius:10px;border:1.5px solid var(--t);background:#fff;color:var(--t);font:600 15px Inter,system-ui;cursor:pointer;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:var(--t);color:#fff}.b{display:flex;gap:8px;flex-wrap:wrap}
+#conf{border-left:8px solid #2F7D4F}#conf.ruim{border-color:var(--r);background:#FBEDE8}#conf b{font-size:16px}
+.duas{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-top:12px}
+.g{height:330px;position:relative}input[type=search]{width:100%;min-height:44px;font:16px Inter,system-ui;padding:8px 12px;border:1.5px solid #9FB0B5;border-radius:10px;margin-bottom:8px}
+.rol{max-height:275px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:14.5px}th{position:sticky;top:0;background:#fff;text-align:left;border-bottom:2px solid var(--tx);padding:6px}
+td{padding:6px;border-bottom:1px solid #E6ECEA}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid #2F6FEB;outline-offset:2px}input[type=file]{position:absolute;opacity:0;width:1px;height:1px}input[type=file]:focus-visible+.arq{outline:3px solid #2F6FEB}
+.duas>*,.k>*{min-width:0}@media(max-width:760px){.k,.duas{grid-template-columns:minmax(0,1fr)}.k b{font-size:22px}}
+</style></head><body><main>
+<div class="topo"><div><h1>Pix no Espírito Santo</h1><p class="sub" id="ori"></p></div>
+<div class="b"><button id="pago" aria-pressed="true">Valor pago</button><button id="rec" aria-pressed="false">Valor recebido</button><input type="file" id="arq" accept=".csv"><label class="arq" for="arq">Abrir outro arquivo</label></div></div>
+<section class="k" aria-live="polite"><div class="cx"><span id="rt">Total pago no estado</span><b id="tot"></b></div><div class="cx"><span>Saiu de empresas</span><b id="pj"></b></div><div class="cx"><span>Maior município</span><b id="mai"></b></div></section>
+<section class="cx" id="conf" role="status"></section>
+<section class="duas"><div class="cx"><strong id="gt"></strong><div class="g"><canvas id="g" role="img" aria-label="Dez municípios com maior valor"></canvas></div></div>
+<div class="cx"><label for="q"><strong>Procure seu município</strong></label><input type="search" id="q" placeholder="Ex.: Colatina"><div class="rol" tabindex="0"><table><thead><tr><th>Município</th><th id="col">R$ milhões</th></tr></thead><tbody id="tb"></tbody></table></div></div></section>
+<p class="sub" style="margin-top:12px">Fonte: Banco Central do Brasil, Dados Abertos, Transações Pix por Município. Consulta em 25/12/2026. Pago e recebido são os dois lados do mesmo Pix, por isso nunca aparecem somados.</p>
+</main>
+<script>/*CHART*/</script>
+<script>
+const EMBUTIDO=/*DADOS*/;
+let L=[],lado='Pagador',graf;const $=i=>document.getElementById(i);
+const cent=s=>{const[a,b='']=s.trim().split('.');return +a*100+ +(b+'00').slice(0,2)};
+const reais=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),mi=c=>(c/1e8).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const bonito=n=>n.toLowerCase().replace(/(^|\s)(\S+)/g,(m,e,w)=>e+(/^(de|do|da|dos|das)$/.test(w)?w:w[0].toUpperCase()+w.slice(1)));
+const MES=['','janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function ler(t){const x=t.trim().split(/\r?\n/),c=x.shift().split(';');return x.map(l=>{const v=l.split(';'),o={};c.forEach((k,i)=>o[k]=k.startsWith('VL')?cent(v[i]):v[i]);return o})}
+const val=o=>o[`VL_${lado}PF`]+o[`VL_${lado}PJ`];
+function carregar(t,nome){L=ler(t);$('ori').dataset.nome=nome;pintar()}
+function pintar(){const meses=[...new Set(L.map(o=>o.AnoMes))],dup=L.length-new Set(L.map(o=>o.AnoMes+o.Municipio)).size,ok=meses.length===1&&L.length===78&&!dup;
+ $('ori').textContent=meses.map(m=>MES[+m.slice(4)]+' de '+m.slice(0,4)).join(' + ')+' · arquivo '+$('ori').dataset.nome;
+ const p=lado==='Pagador';$('rt').textContent=p?'Total pago no estado':'Total recebido no estado';document.querySelectorAll('.k span')[1].textContent=p?'Saiu de empresas':'Foi para empresas';
+ const T=L.reduce((s,o)=>s+val(o),0),J=L.reduce((s,o)=>s+o[`VL_${lado}PJ`],0),O=[...L].sort((a,b)=>val(b)-val(a));
+ $('tot').textContent=ok?reais(T):'não somado';$('pj').textContent=ok?(100*J/T).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'—';$('mai').textContent=ok?bonito(O[0].Municipio):'—';
+ $('conf').className='cx'+(ok?'':' ruim');$('conf').innerHTML=ok?'<b>Conferência ✓</b> 1 mês · 78 municípios · nenhuma linha repetida':`<b>Pare antes de usar.</b> Este arquivo tem ${meses.length} ${meses.length>1?'meses misturados':'mês'} e ${L.length} linhas. O esperado é 1 mês e 78 linhas.`;
+ $('gt').textContent='Dez maiores, em R$ milhões ('+(p?'pago':'recebido')+')';const D=ok?O.slice(0,10):[];
+ graf&&graf.destroy();graf=new Chart($('g'),{type:'bar',data:{labels:D.map(o=>bonito(o.Municipio)),datasets:[{data:D.map(o=>val(o)/1e8),backgroundColor:p?'#0E5A66':'#A9C63A',borderRadius:5}]},options:{animation:false,indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>v.toLocaleString('pt-BR')},grid:{color:'#E6ECEA'}},y:{ticks:{color:'#112E3A',font:{size:13}},grid:{display:false}}}}});tabela()}
+const sem=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function tabela(){const q=sem($('q').value);$('tb').innerHTML=[...L].filter(o=>sem(o.Municipio).includes(q)).sort((a,b)=>val(b)-val(a)).map(o=>`<tr><td>${bonito(o.Municipio)}</td><td>${mi(val(o))}</td></tr>`).join('')||'<tr><td colspan="2">Nenhum município com esse nome.</td></tr>'}
+for(const[i,l]of[['pago','Pagador'],['rec','Recebedor']])$(i).onclick=()=>{lado=l;$('pago').setAttribute('aria-pressed',l==='Pagador');$('rec').setAttribute('aria-pressed',l!=='Pagador');pintar()};
+$('q').oninput=tabela;$('arq').onchange=async e=>{const f=e.target.files[0];if(f)carregar(await f.text(),f.name)};
+carregar(EMBUTIDO.csv,EMBUTIDO.nome);
+</script></body></html>

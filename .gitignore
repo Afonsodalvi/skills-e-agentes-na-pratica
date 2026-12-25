@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+estado.json
+diario.txt
+t.xlsx
+node_modules/
+.venv/
+teste/
+.claude/

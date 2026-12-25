@@ -1,0 +1,25 @@
+COMITÊ CENTRAL DE GOVERNANÇA DE DADOS (CCGD) · 30ª REUNIÃO ORDINÁRIA · 30/07/2026
+Trechos copiados da ata pública, processo SEI 19974.001209/2026-59. Nomes de pessoas trocados pelo órgão.
+Fonte: https://www.gov.br/governodigital/pt-br/infraestrutura-nacional-de-dados/governancadedados/arquivos/ccgd/ata-da-30a-reuniao-do-ccgd-30-07-2026.pdf
+
+[página 2] PAUTA
+1. Informes sobre a publicação do novo Decreto de Governança de Dados e da Instrução Normativa (IN);
+2. Proposta de revogação da Resolução nº 4 (Guia de Boas Práticas da LGPD);
+3. Regulamentação do Catálogo Nacional de Dados;
+4. Proposta de criação de Subcomitê para o padrão DCAT-BR;
+5. Revisão da Resolução nº 2 sobre categorização de dados;
+6. Assuntos gerais (Interoperabilidade SEI e Semana de Dados).
+[página 2] PAUTA 1
+- Status do Decreto: A publicação foi adiada devido ao período de defeso eleitoral, com expectativa para ocorrer apenas a partir de novembro de 2026.
+- Medida Paliativa: Como solução alternativa, o conteúdo do decreto foi adaptado para uma Instrução Normativa (IN), que será editada pela Secretaria de Governo Digital.
+- Cronograma: A minuta da IN seguiu para análise da consultoria jurídica com previsão inicial de publicação em agosto/2026.
+[página 2] PAUTA 2
+- Deliberação: Aprovada por unanimidade dos presentes a revogação da Resolução nº 4.
+[página 3] PAUTA 4
+- Encaminhamento: O subcomitê será instituído formalmente após a publicação do novo decreto, sob coordenação técnica da SGD.
+[página 3] PAUTA 5
+- Proposta futura: Após o novo decreto, pretende-se revogar a Resolução nº 2 e editar uma nova norma de classificação de dados "independente do fim".
+[página 3] ENCAMINHAMENTOS FINAIS
+- SGD: Disponibilizar o texto da proposta de IN no canal do comitê.
+- GovDados: Enviar por escrito caso concreto sobre interoperabilidade de sistemas SEI para verificação interna pela SGD.
+- Membros: Manifestar interesse em compor os futuros subcomitês de classificação de dados e padrão DCAT-BR.

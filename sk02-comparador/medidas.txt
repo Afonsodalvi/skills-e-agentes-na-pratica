@@ -1,0 +1,10 @@
+mesmos resultados nas duas: True
+('before', 360) | rolagem lateral False | menor alvo de toque 34 px | menor contraste 9 | teclado ['pA', 'qA', 'uA', 'pB', 'qB', 'uB', 'Comparar']
+('before', 1280) | rolagem lateral False | menor alvo de toque 34 px | menor contraste 9 | teclado ['pA', 'qA', 'uA', 'pB', 'qB', 'uB', 'Comparar']
+('after', 360) | rolagem lateral False | menor alvo de toque 48 px | menor contraste 9 | teclado ['pA', 'qA', 'uA', 'pB', 'qB', 'uB', 'Comparar']
+('after', 1280) | rolagem lateral False | menor alvo de toque 48 px | menor contraste 9 | teclado ['pA', 'qA', 'uA', 'pB', 'qB', 'uB', 'Comparar']
+   B custa menos por kg | Diferença de R$ 5,10 por kg em relação à opção mais cara.
+   A custa menos por kg | Diferença de R$ 2,10 por kg em relação à opção mais cara.
+   B custa menos por L | Diferença de R$ 0,39 por L em relação à opção mais cara.
+   Empate por medida | Os preços por medida são iguais. Compare o gasto por pacote.
+   A custa menos por kg | Diferença de R$ 3,78 por kg em relação à opção mais cara.

@@ -6,10 +6,19 @@ Abra `matriz.html` no navegador.
 
 ## Rode
 
+O exercício funciona só com o Python, sem instalar a skill e sem chave.
+
 ```bash
-npx skills add Afonsodalvi/redator-adversarial-plus
 python3 conferir_citacoes.py teste.md --autos fonte.txt
 python3 conferir_citacoes.py desafio.md --autos fonte.txt
+```
+
+A nota de risco de 100 em 100 na revisão 74dce85 indica que você deve evitar a instalação. Para reproduzir só a análise estática, use uma pasta isolada e o SkillSpector 2.14.0.
+
+```bash
+git clone https://github.com/Afonsodalvi/redator-adversarial-plus
+git -C redator-adversarial-plus checkout --detach 74dce85
+skillspector scan redator-adversarial-plus --no-llm
 ```
 
 ## O que esperar

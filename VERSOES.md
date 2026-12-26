@@ -12,6 +12,7 @@ O comando `npx skills add` baixa a versão mais nova. Se ela mudou, refaça o la
 | product-price-monitor | NousResearch/hermes-agent | `1261676` | 6 de 100 |
 | weekly-review-planning | NousResearch/hermes-agent | `1261676` | 7 de 100 |
 | backtesting-frameworks | wshobson/agents | `6bd8827` | 0 de 100 |
+| quant-analyst | wshobson/agents | `6bd8827` | agente da cena 12, fora do exame da skill |
 | research-synthesist | msitarzewski/agency-agents | `20fd2f1` | não examinado, é um arquivo de texto |
 | build-dashboard | anthropics/knowledge-work-plugins | `cda82fc` | cautela, exame incompleto |
 | redator-adversarial-plus | Afonsodalvi/redator-adversarial-plus | `74dce85` | 100 de 100, não instalar |

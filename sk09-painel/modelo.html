@@ -34,20 +34,44 @@ const cent=s=>{const[a,b='']=s.trim().split('.');return +a*100+ +(b+'00').slice(
 const reais=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),mi=c=>(c/1e8).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
 const bonito=n=>n.toLowerCase().replace(/(^|\s)(\S+)/g,(m,e,w)=>e+(/^(de|do|da|dos|das)$/.test(w)?w:w[0].toUpperCase()+w.slice(1)));
 const MES=['','janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-function ler(t){const x=t.trim().split(/\r?\n/),c=x.shift().split(';');return x.map(l=>{const v=l.split(';'),o={};c.forEach((k,i)=>o[k]=k.startsWith('VL')?cent(v[i]):v[i]);return o})}
+const cabecalho='AnoMes;Municipio;VL_PagadorPF;VL_PagadorPJ;VL_RecebedorPF;VL_RecebedorPJ';
+const municipios=new Set(EMBUTIDO.municipios);
+let aviso='';
+function ler(t){
+ const linhas=t.replace(/^\uFEFF/,'').replace(/[\r\n]+$/,'').split(/\r?\n/);
+ if(linhas.shift()!==cabecalho)throw Error('Use o cabeçalho do arquivo de exemplo.');
+ const colunas=cabecalho.split(';');
+ return linhas.map((linha,i)=>{
+   const v=linha.split(';');
+   if(v.length!==6)throw Error('Número de campos incorreto na linha '+(i+2)+'.');
+   if(!/^20[0-9]{2}(0[1-9]|1[0-2])$/.test(v[0]))throw Error('Confira o mês na linha '+(i+2)+'.');
+   if(!municipios.has(v[1]))throw Error('Confira o município na linha '+(i+2)+'.');
+   if(v.slice(2).some(c=>!/^\d{1,11}\.\d{2}$/.test(c)))throw Error('Valor inválido na linha '+(i+2)+'. Use ponto e duas casas decimais.');
+   return Object.fromEntries(colunas.map((k,j)=>[k,j<2?v[j]:cent(v[j])]));
+ });
+}
 const val=o=>o[`VL_${lado}PF`]+o[`VL_${lado}PJ`];
-function carregar(t,nome){L=ler(t);$('ori').dataset.nome=nome;pintar()}
+function carregar(t,nome){
+ L=[]; aviso=''; $('ori').dataset.nome=nome; $('q').value='';
+ try{L=ler(t)}catch(erro){aviso=erro.message}
+ pintar();
+}
 function pintar(){const meses=[...new Set(L.map(o=>o.AnoMes))],dup=L.length-new Set(L.map(o=>o.AnoMes+o.Municipio)).size,ok=meses.length===1&&L.length===78&&!dup;
  $('ori').textContent=meses.map(m=>MES[+m.slice(4)]+' de '+m.slice(0,4)).join(' + ')+' · arquivo '+$('ori').dataset.nome;
  const p=lado==='Pagador';$('rt').textContent=p?'Total pago no estado':'Total recebido no estado';document.querySelectorAll('.k span')[1].textContent=p?'Saiu de empresas':'Foi para empresas';
  const T=L.reduce((s,o)=>s+val(o),0),J=L.reduce((s,o)=>s+o[`VL_${lado}PJ`],0),O=[...L].sort((a,b)=>val(b)-val(a));
- $('tot').textContent=ok?reais(T):'não somado';$('pj').textContent=ok?(100*J/T).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'—';$('mai').textContent=ok?bonito(O[0].Municipio):'—';
+ $('tot').textContent=ok?reais(T):'não somado';$('pj').textContent=ok&&T?(100*J/T).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'—';$('mai').textContent=ok?bonito(O[0].Municipio):'—';
  $('conf').className='cx'+(ok?'':' ruim');$('conf').innerHTML=ok?'<b>Conferência ✓</b> 1 mês · 78 municípios · nenhuma linha repetida':`<b>Pare antes de usar.</b> Este arquivo tem ${meses.length} ${meses.length>1?'meses misturados':'mês'} e ${L.length} linhas. O esperado é 1 mês e 78 linhas.`;
+ if(!ok){
+   if(aviso)$('conf').textContent='Pare antes de usar. '+aviso;
+   else if(dup)$('conf').textContent='Pare antes de usar. Há um município repetido no mesmo mês.';
+   L=[];
+ }
  $('gt').textContent='Dez maiores, em R$ milhões ('+(p?'pago':'recebido')+')';const D=ok?O.slice(0,10):[];
  graf&&graf.destroy();graf=new Chart($('g'),{type:'bar',data:{labels:D.map(o=>bonito(o.Municipio)),datasets:[{data:D.map(o=>val(o)/1e8),backgroundColor:p?'#0E5A66':'#A9C63A',borderRadius:5}]},options:{animation:false,indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>v.toLocaleString('pt-BR')},grid:{color:'#E6ECEA'}},y:{ticks:{color:'#112E3A',font:{size:13}},grid:{display:false}}}}});tabela()}
 const sem=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-function tabela(){const q=sem($('q').value);$('tb').innerHTML=[...L].filter(o=>sem(o.Municipio).includes(q)).sort((a,b)=>val(b)-val(a)).map(o=>`<tr><td>${bonito(o.Municipio)}</td><td>${mi(val(o))}</td></tr>`).join('')||'<tr><td colspan="2">Nenhum município com esse nome.</td></tr>'}
+function tabela(){const q=sem($('q').value);$('tb').innerHTML=[...L].filter(o=>sem(o.Municipio).includes(q)).sort((a,b)=>val(b)-val(a)).map(o=>`<tr><td>${bonito(o.Municipio)}</td><td>${mi(val(o))}</td></tr>`).join('')||'<tr><td colspan="2">'+(L.length?'Nenhum município com esse nome.':'Arquivo recusado. Confira o aviso acima.')+'</td></tr>'}
 for(const[i,l]of[['pago','Pagador'],['rec','Recebedor']])$(i).onclick=()=>{lado=l;$('pago').setAttribute('aria-pressed',l==='Pagador');$('rec').setAttribute('aria-pressed',l!=='Pagador');pintar()};
-$('q').oninput=tabela;$('arq').onchange=async e=>{const f=e.target.files[0];if(f)carregar(await f.text(),f.name)};
+$('q').oninput=tabela;$('arq').onchange=async e=>{const f=e.target.files[0];if(f){try{carregar(await f.text(),f.name)}catch{carregar('',f.name)}}};
 carregar(EMBUTIDO.csv,EMBUTIDO.nome);
 </script></body></html>

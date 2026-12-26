@@ -1,8 +1,53 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laudo de skill</title><style>
-*{box-sizing:border-box}body{margin:0;background:#F6F4EE;color:#112E3A;font:18px/1.45 Inter,system-ui,sans-serif}main{width:min(1000px,94%);margin:0 auto;padding:22px 0 40px}h1{font-size:34px;letter-spacing:-.02em;margin:0 0 4px}p{margin:0 0 14px;color:#4d6166}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}label{font-weight:650;font-size:16px;display:block}input{width:100%;font:inherit;font-size:19px;padding:10px 13px;border:2px solid #9db0a8;border-radius:10px;background:#fff;color:inherit;margin-top:4px;min-height:48px}input:focus-visible,button:focus-visible{outline:4px solid #0A665966;border-color:#0A6659}.d{display:flex;gap:12px;margin:16px 0;flex-wrap:wrap}button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #0A6659;background:#fff;color:#0A6659;padding:10px 22px;min-height:50px;cursor:pointer}button[aria-pressed=true]{background:#D5EE84;color:#112E3A;border-color:#112E3A}.go{background:#0A6659;color:#fff}pre{background:#112E3A;color:#E7F0EC;border-radius:12px;padding:16px 20px;white-space:pre-wrap;margin:0;font-size:16px}@media(max-width:640px){.g{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;background:#F6F4EE;color:#112E3A;font:18px/1.45 Inter,system-ui,sans-serif}main{width:min(1000px,94%);margin:0 auto;padding:22px 0 40px}h1{font-size:34px;letter-spacing:-.02em;margin:0 0 4px}p{margin:0 0 14px;color:#4d6166}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}label{min-width:0;font-weight:650;font-size:16px;display:block}input{width:100%;font:inherit;font-size:19px;padding:10px 13px;border:2px solid #9db0a8;border-radius:10px;background:#fff;color:inherit;margin-top:4px;min-height:48px}input:focus-visible,button:focus-visible{outline:4px solid #0A665966;border-color:#0A6659}.d{display:flex;gap:12px;margin:16px 0;flex-wrap:wrap}button{font:inherit;font-weight:700;border-radius:10px;border:2px solid #0A6659;background:#fff;color:#0A6659;padding:10px 22px;min-height:50px;cursor:pointer}button[aria-pressed=true]{background:#D5EE84;color:#112E3A;border-color:#112E3A}.go{background:#0A6659;color:#fff}pre{overflow-wrap:anywhere;background:#112E3A;color:#E7F0EC;border-radius:12px;padding:16px 20px;white-space:pre-wrap;margin:0;font-size:16px}@media(max-width:640px){.g{grid-template-columns:1fr}}
 </style></head><body><main><h1>Laudo de skill</h1><p>Preencha com o que você viu no arquivo. Nada sai do seu computador.</p>
-<div class="g"><label>Skill e versão<input id="v" placeholder="nome · commit"></label><label>Nota do verificador<input id="n" placeholder="nota, programa e versão"></label><label>Alerta mais grave, e o que a linha faz<input id="a" placeholder="arquivo:linha"></label><label>O que ela faz no computador<input id="c" placeholder="servidor, rede, arquivos"></label><label>Quem ela chama<input id="q" placeholder="outras skills e programas"></label><label>Onde vou testar<input id="t" placeholder="pasta separada, sem contas"></label></div>
+<div class="g"><label>Skill e versão<input id="v" placeholder="nome · commit"></label><label>Nota do verificador<input id="n" placeholder="nota, programa e versão"></label><label>Alerta mais grave, e o que a linha faz<input id="a" placeholder="arquivo:linha"></label><label>O que ela faz no computador<input id="c" placeholder="servidor, rede, arquivos"></label><label>Quem ela chama<input id="q" placeholder="outras skills e programas"></label><label>Onde vou testar (opcional)<input id="t" placeholder="pasta separada, sem contas"></label></div>
 <div class="d" role="group" aria-label="Decisão"><button data-d="APROVADA">Aprovada</button><button data-d="CAUTELA">Cautela</button><button data-d="RECUSADA">Recusada</button><button class="go" id="g">Baixar o laudo</button></div><pre id="s" aria-live="polite">Escolha uma decisão para montar o laudo.</pre></main><script>
-let d='';const $=i=>document.getElementById(i),txt=()=>['# Laudo de skill','','- Skill e versão: '+$('v').value,'- Nota do verificador: '+$('n').value,'- Alerta mais grave: '+$('a').value,'- No computador: '+$('c').value,'- Chama: '+$('q').value,'- Teste: '+$('t').value,'- Data: '+new Date().toLocaleDateString('pt-BR'),'','**Decisão: '+d+'**'].join('\n');
-document.querySelectorAll('[data-d]').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{d=b.dataset.d;document.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=['v','n','a','c','q'].filter(i=>!$(i).value.trim()).length;$('s').textContent=f?'Faltam '+f+' campos. Um laudo sem a versão ou sem a cadeia não serve para a próxima vez.':'Decisão: '+d+' · '+$('v').value+' · chama '+$('q').value}});
-$('g').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt()],{type:'text/markdown'}));a.download='laudo-de-skill.md';a.click()}</script></body></html>
+const seguro = s => s.trim().replaceAll('&', '&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('[','&#91;').replaceAll(']','&#93;');
+let d='';const $=i=>document.getElementById(i),txt=()=>['# Laudo de skill','','- Skill e versão: '+seguro($('v').value),'- Nota do verificador: '+seguro($('n').value),'- Alerta mais grave: '+seguro($('a').value),'- No computador: '+seguro($('c').value),'- Chama: '+seguro($('q').value),'- Teste: '+seguro($('t').value),'- Data: '+new Date().toLocaleDateString('pt-BR'),'','**Decisão: '+d+'**'].join('\n');
+let versaoDecidida = '';
+const obrigatorios = ['v','n','a','c','q'];
+const escolhas = document.querySelectorAll('[data-d]');
+const versao = () => $('v').value.trim();
+function atualizar() {
+  if (d && versao() !== versaoDecidida) {
+    d = '';
+    versaoDecidida = '';
+  }
+  escolhas.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.d === d)));
+  const faltam = obrigatorios.filter(id => !$(id).value.trim());
+  if (!d) {
+    $('s').textContent = 'Escolha uma decisão para esta skill e versão.';
+    return false;
+  }
+  if (faltam.length) {
+    const aviso = faltam.length === 1 ? 'Falta 1 campo' : 'Faltam ' + faltam.length + ' campos';
+    $('s').textContent = aviso + '. Preencha ' + faltam.map(id => $(id).closest('label').textContent.trim()).join(', ') + '.';
+    return false;
+  }
+  $('s').textContent = 'Decisão: ' + d + ' · ' + versao() + ' · chama ' + $('q').value.trim();
+  return true;
+}
+escolhas.forEach(b => b.onclick = () => {
+  d = b.dataset.d;
+  versaoDecidida = versao();
+  atualizar();
+});
+document.querySelectorAll('input').forEach(campo => {
+  campo.oninput = () => {
+    const mudou = d && versao() !== versaoDecidida;
+    atualizar();
+    if (mudou) $('s').textContent = 'Mudou a skill ou a versão. Escolha a decisão de novo.';
+  };
+});
+$('g').onclick = () => {
+  if (!atualizar()) return;
+  const a = document.createElement('a');
+  const link = URL.createObjectURL(new Blob([txt()], {type:'text/markdown;charset=utf-8'}));
+  a.href = link;
+  a.download = 'laudo-de-skill.md';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(link), 10000);
+};
+atualizar();
+</script></body></html>

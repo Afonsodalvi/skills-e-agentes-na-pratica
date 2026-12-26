@@ -14,7 +14,8 @@ for i,r in enumerate(serie,2):
     s.cell(i,1,date(a,m,1)).number_format='mm/yyyy'
     s.cell(i,2,float(r['valor'])).number_format='0.00'
     s.cell(i,3,f'=1+B{i}/100').number_format='0.0000'
-    s.cell(i,4,f'=IF(AND(A{i}>=Correcao!$B$5,A{i}<=Correcao!$B$6),1,0)')
+    # Compare pelo mês que o aluno vê. O formato mm/aaaa esconde o dia digitado.
+    s.cell(i,4,f'=IF(COUNT(Correcao!$B$5:$B$6)=2,IF(AND(A{i}>=INT(Correcao!$B$5)-DAY(Correcao!$B$5)+1,A{i}<=Correcao!$B$6),1,0),0)')
     s.cell(i,5,f'=IF(D{i}=1,C{i},1)').number_format='0.0000'
 s['G1']='Fonte'; s['G2']='Banco Central, SGS série 433 (IPCA, variação mensal). Consulta em 25/12/2026.'
 s['G3']='https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json'
@@ -27,7 +28,18 @@ c['A9']='Fator acumulado'; c['B9']=f'=PRODUCT(IPCA!E2:E{n})'; c['B9'].number_for
 c['A10']='Valor corrigido (R$)'; c['B10']='=ROUND(B4*B9,2)'; c['B10'].number_format='#,##0.00'
 c['A12']='Se alguém só somasse os percentuais (errado)'; c['B12']=f'=ROUND(B4*(1+SUMPRODUCT(IPCA!B2:B{n},IPCA!D2:D{n})/100),2)'; c['B12'].number_format='#,##0.00'
 c['A13']='Diferença entre os dois (R$)'; c['B13']='=B10-B12'; c['B13'].number_format='#,##0.00'
-c['A15']='Aviso'; c['B15']=f'=IF(OR(B5<IPCA!A2,B6>IPCA!A{n}),"Período fora da tabela",IF(B5>B6,"O primeiro mês vem depois do último","Período coberto pela tabela"))'
+c['A15']='Aviso'; c['B15']=f'=IF(NOT(ISNUMBER(B4)),"Digite um valor em B4",IF(COUNT(B5:B6)<>2,"Use datas como 2025-01-01",IF(OR(INT(B5)-DAY(B5)+1<IPCA!A2,INT(B6)-DAY(B6)+1>IPCA!A{n}),"Período fora da tabela",IF(INT(B5)-DAY(B5)+1>INT(B6)-DAY(B6)+1,"O primeiro mês vem depois do último","Período coberto pela tabela"))))'
+# As datas aparecem como mês/ano. Na entrada, peça a data completa e o valor sem símbolos.
+for ref,form,ajuda in [('B4','ISNUMBER(B4)','Digite um número sem símbolo de moeda, como 2500.'),
+                       ('B5','ISNUMBER(B5)','Digite uma data completa, como 2025-01-01.'),
+                       ('B6','ISNUMBER(B6)','Digite uma data completa, como 2025-12-01.')]:
+    regra=DataValidation(type='custom',formula1=form,showErrorMessage=True,showInputMessage=True)
+    regra.errorTitle='Confira a entrada'
+    regra.error=regra.prompt=ajuda
+    regra.promptTitle='Valor em reais' if ref=='B4' else 'Ano, mês e dia'
+    regra.errorStyle='stop'
+    c.add_data_validation(regra)
+    regra.add(ref)
 for w in (c,s):
     for row in w.iter_rows():
         for x in row: x.font=normal

@@ -35,11 +35,17 @@ Projetos das aulas SK do curso **Agentes de IA sem Mistério**, de Afonso Dalvi.
 | SK.08 | **A peça apanha aqui dentro** · Uma matriz de revisão e um conferidor de citações. | Navegador e Python | [sk08-redator](sk08-redator) |
 | SK.09 | **Do arquivo público ao painel** · Um painel dos Pix por município do Espírito Santo. | Navegador, Python opcional | [sk09-painel](sk09-painel) |
 
+### Resolver problemas com skills
+
+| Aula | Projeto | Onde abre | Pasta |
+|---|---|---|---|
+| SK.13 | **“Não achei” não é “não tem”** · Uma fila que mostra qual falha de segurança do seu projeto consertar primeiro. | Python 3.12, exemplo no navegador | [sk13-fila-de-conserto](sk13-fila-de-conserto) |
+
 ## O que tem em cada lugar
 
 | Lugar | Conteúdo |
 |---|---|
-| `sk01-laudo` a `sk10-placar` | Um projeto por aula, com `README.md` próprio |
+| Pastas que começam com `sk` | Um projeto por aula, com `README.md` próprio |
 | [`VERSOES.md`](VERSOES.md) | Versão de cada skill que examinamos e a nota que ela recebeu |
 | [`laudos`](laudos) | Relatórios completos desses exames |
 | [`licencas`](licencas) | Licenças dos materiais de terceiros |
@@ -48,7 +54,7 @@ Projetos das aulas SK do curso **Agentes de IA sem Mistério**, de Afonso Dalvi.
 
 ## Para rodar os programas
 
-Instale o [Python](https://www.python.org/downloads/) 3.10 ou mais novo. No Mac ou Linux, dentro da pasta que você extraiu:
+Instale o [Python](https://www.python.org/downloads/) 3.10 ou mais novo. A SK.13 pede o 3.12 e não precisa de nenhum pacote. No Mac ou Linux, dentro da pasta que você extraiu:
 
 ```bash
 python3 -m venv .venv

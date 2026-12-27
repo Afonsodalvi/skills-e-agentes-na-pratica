@@ -1,0 +1,4 @@
+rembg[cpu]==2.0.98
+pillow==13.0.0
+numpy==2.5.5
+pytest

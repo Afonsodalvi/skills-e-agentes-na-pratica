@@ -1,0 +1,22 @@
+﻿ordem;pacote;instalada;atualizar para;falha;já atacada;motivo;chance em 30 dias;gravidade
+1;vite;5.4.11;6.4.6;CVE-2025-31125;SIM;na lista da CISA desde 22/01/2026;75%;moderada
+1;vite;5.4.11;6.4.6;CVE-2026-140097;SIM;na lista da CISA desde 11/12/2026;59%;crítica
+1;vite;5.4.11;6.4.6;CVE-2025-30208;NÃO;fora da lista da CISA nesta consulta;76%;moderada
+1;vite;5.4.11;6.4.6;CVE-2025-31486;NÃO;fora da lista da CISA nesta consulta;40%;moderada
+1;vite;5.4.11;6.4.6;CVE-2025-32395;NÃO;fora da lista da CISA nesta consulta;2%;moderada
+1;vite;5.4.11;6.4.6;CVE-2026-112942;NÃO;fora da lista da CISA nesta consulta;2%;alta
+1;vite;5.4.11;6.4.6;CVE-2025-58751;NÃO;fora da lista da CISA nesta consulta;1%;baixa
+1;vite;5.4.11;6.4.6;CVE-2025-46565;NÃO;fora da lista da CISA nesta consulta;1%;moderada
+1;vite;5.4.11;6.4.6;CVE-2026-39365;NÃO;fora da lista da CISA nesta consulta;1%;moderada
+1;vite;5.4.11;6.4.6;CVE-2025-62522;NÃO;fora da lista da CISA nesta consulta;1%;moderada
+1;vite;5.4.11;6.4.6;CVE-2026-112946;NÃO;fora da lista da CISA nesta consulta;menos de 1%;moderada
+1;vite;5.4.11;6.4.6;CVE-2026-112944;NÃO;fora da lista da CISA nesta consulta;menos de 1%;moderada
+1;vite;5.4.11;6.4.6;CVE-2025-58752;NÃO;fora da lista da CISA nesta consulta;menos de 1%;baixa
+1;vite;5.4.11;6.4.6;CVE-2026-112945;NÃO;fora da lista da CISA nesta consulta;menos de 1%;baixa
+1;vite;5.4.11;6.4.6;CVE-2026-53571;NÃO;fora da lista da CISA nesta consulta;menos de 1%;moderada
+1;vite;5.4.11;6.4.6;CVE-2026-53632;NÃO;fora da lista da CISA nesta consulta;menos de 1%;moderada
+1;vite;5.4.11;6.4.6;CVE-2026-112943;NÃO;fora da lista da CISA nesta consulta;menos de 1%;moderada
+1;vite;5.4.11;6.4.6;CVE-2025-24010;NÃO;fora da lista da CISA nesta consulta;menos de 1%;moderada
+2;esbuild;0.21.5;0.25.0;GHSA-67mh-4wv8-2f99;NÃO SEI;a falha não tem número CVE, e a lista só usa esse número;NÃO SEI;moderada
+3;form-data;4.0.0;4.0.6;CVE-2025-7783;NÃO;fora da lista da CISA nesta consulta;2%;crítica
+3;form-data;4.0.0;4.0.6;CVE-2026-12143;NÃO;fora da lista da CISA nesta consulta;1%;alta

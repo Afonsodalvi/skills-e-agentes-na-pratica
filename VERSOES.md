@@ -17,6 +17,12 @@ O comando `npx skills add` baixa a versão mais nova. Se ela mudou, refaça o la
 | build-dashboard | anthropics/knowledge-work-plugins | `cda82fc` | cautela, exame incompleto |
 | redator-adversarial-plus | Afonsodalvi/redator-adversarial-plus | `74dce85` | 100 de 100, não instalar |
 
+## Examinados em 26/12/2026
+
+| Ferramenta | De quem | Versão | Resultado |
+|---|---|---|---|
+| CVE MCP Server | mukul975 | `d666bac` | não usamos, laudo em `sk13-fila-de-conserto/laudo.md` |
+
 ## Por que usamos uma skill que tirou 100
 
 A redator-adversarial-plus é nossa, e a nota alta merece explicação.

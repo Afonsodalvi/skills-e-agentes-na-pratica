@@ -1,0 +1,61 @@
+{
+ "consultado_em": "26/12/2026, por volta das 14h10",
+ "pacotes": [
+  [
+   "numpy",
+   "2.5.5",
+   "PyPI"
+  ],
+  [
+   "pillow",
+   "13.0.0",
+   "PyPI"
+  ],
+  [
+   "rembg",
+   "2.0.98",
+   "PyPI"
+  ]
+ ],
+ "alertas": [
+  {
+   "pacote": "pillow",
+   "versao": "13.0.0",
+   "id": "GHSA-rr9w-vmjp-9cg9",
+   "cves": [
+    "CVE-2026-137940"
+   ],
+   "grau": "MODERATE",
+   "resumo": "Pillow: ImageMath integer division and modulo can trigger a hardware exception",
+   "corrigido_em": null,
+   "ficha_lida": true
+  }
+ ],
+ "alvos": {
+  "pillow@13.0.0": {
+   "versao": null,
+   "conferida": false
+  }
+ },
+ "chance": {
+  "CVE-2026-137940": 0.00235
+ },
+ "ataques": {
+  "versao": "2026.12.23",
+  "total": 1867,
+  "itens": {}
+ },
+ "confirmados": [
+  [
+   "numpy",
+   "2.5.5",
+   "PyPI"
+  ],
+  [
+   "rembg",
+   "2.0.98",
+   "PyPI"
+  ]
+ ],
+ "confirmados_em": "27/12/2026"
+}

@@ -17,11 +17,17 @@ O comando `npx skills add` baixa a versão mais nova. Se ela mudou, refaça o la
 | build-dashboard | anthropics/knowledge-work-plugins | `cda82fc` | cautela, exame incompleto |
 | redator-adversarial-plus | Afonsodalvi/redator-adversarial-plus | `74dce85` | 100 de 100, não instalar |
 
-## Examinados em 26/12/2026
+## Examinados em 26 e 27/12/2026
 
 | Ferramenta | De quem | Versão | Resultado |
 |---|---|---|---|
+| rembg, com u2net | danielgatis | `2.0.98` | laudo em `sk11-foto-limpa/laudo.md` |
 | CVE MCP Server | mukul975 | `d666bac` | não usamos, laudo em `sk13-fila-de-conserto/laudo.md` |
+| ffmpeg-skill | kajisho5 | `5.5.1` | 7 de 100 no SkillSpector, só as instruções. Laudo em `sk14-reel/laudo.md` |
+| Chrome DevTools MCP | Google | `1.17.0` | 7 de 100 no SkillSpector, só a skill `chrome-devtools`. Laudo em `sk15-checkup/laudo.md` |
+| gdpr-data-handling | wshobson/agents, cópia do pacote `agentic-awesome-skills` 18.8.0 | 27/12/2026 | 27 de 100, cautela. Não usamos, laudo em `sk23-sem-cpf/laudo.md` |
+| x-ray | Free Law Project | `0.4.0` | licença BSD de 2 cláusulas, laudo em `sk24-tarja/laudo.md`. Não vai copiada no pacote |
+| pdf.js, dentro da página da SK.24 | Mozilla | `6.5.438` | licença Apache 2.0, textos em `licencas/pdfjs-apache-2.0.txt` e `licencas/pdfjs-pecas-de-imagem.txt` |
 
 ## Por que usamos uma skill que tirou 100
 

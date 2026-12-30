@@ -1,0 +1,43 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Sem CPF na IA</title><style>
+*{box-sizing:border-box}body{margin:0;background:#F3F1F7;color:#221B33;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:880px;margin:auto;padding:22px 18px 60px}h1{font-size:clamp(1.7rem,5vw,2.3rem);letter-spacing:-.02em;line-height:1.15;margin:0 0 .3em}
+p{margin:.4em 0 .8em;max-width:66ch}section{border-top:3px solid #221B33;padding:16px 0 8px;margin-top:26px}h2{font-size:1.25rem;margin:0 0 .4em}h2 b{display:inline-block;min-width:1.5em}
+label{font-weight:650;display:block;margin:12px 0 4px}textarea{width:100%;min-height:150px;font:16px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:2px solid #8C83A3;border-radius:8px;background:#fff;color:inherit;resize:vertical}
+textarea.n{min-height:84px}button{font:650 16px system-ui,sans-serif;min-height:46px;padding:10px 18px;border-radius:8px;border:2px solid #4B2E83;background:#fff;color:#4B2E83;cursor:pointer;margin:10px 8px 0 0}button.p{background:#4B2E83;color:#fff}
+:focus-visible{outline:3px solid #D9730D;outline-offset:2px}#saida{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:2px solid #221B33;border-radius:8px;padding:12px;min-height:60px;font:16px/1.6 ui-monospace,Menlo,Consolas,monospace}
+mark{background:#4B2E83;color:#fff;border-radius:4px;padding:0 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.olho{background:#FFF0D6;border-radius:8px;padding:12px 14px;margin-top:12px}.olho:empty,.msg:empty{display:none}.olho button{border-color:#8A4B00;color:#8A4B00;margin-top:6px}.msg{font-weight:650;margin-top:10px}
+</style></head><body><main>
+<h1>Tire os dados das pessoas antes de colar na IA</h1>
+<p>Cole o texto. Os dados viram etiquetas, como <mark>[CPF 1]</mark>. A IA trabalha com as etiquetas, e aqui você põe os dados de volta. Esta página não usa internet.</p>
+<section><h2><b>1</b> O seu texto</h2><label for="t">Texto com os dados</label><textarea id="t"></textarea>
+<label for="n">Nomes para esconder, um por linha</label><textarea id="n" class="n" placeholder="Maria Aparecida Souza"></textarea>
+<button class="p" id="ir">Esconder</button><button id="ex">Ver um exemplo</button></section>
+<section><h2><b>2</b> Cole isto na IA</h2><div id="saida" tabindex="0" aria-label="Texto sem os dados"></div><p class="msg" id="m2" role="status"></p><div class="olho" id="olho"></div><button class="p" id="copia">Copiar com o recado para a IA</button></section>
+<section><h2><b>3</b> A resposta da IA</h2><label for="r">Cole aqui a resposta, com as etiquetas</label><textarea id="r"></textarea><button class="p" id="volta">Pôr os dados de volta</button><button id="copia2">Copiar resposta</button><p class="msg" id="m3" role="status"></p></section>
+<p>Não feche nem recarregue a página entre o passo 2 e o 3. A lista do que é cada etiqueta fica só aqui, e some quando a página fecha.</p>
+</main><script>
+/*MOTOR*/
+const $ = i => document.getElementById(i), EX = /*EXEMPLO*/;
+const RECADO = 'No texto abaixo, etiquetas como [PESSOA 1] e [CPF 1] estão no lugar de dados. Mantenha cada etiqueta exatamente como está, com os colchetes. Não tente adivinhar o que elas escondem.\n\n';
+let atual = null;
+const plural = (n, a, b) => n === 1 ? `1 ${a}` : `${n} ${b}`;
+function mostrar() {
+  try { montar(); } catch { atual = null; $('saida').textContent = ''; $('olho').replaceChildren(); $('m2').textContent = 'Deu erro e nada foi escondido. Não copie. Confira a lista de nomes e tente de novo.'; }
+}
+function montar() {
+  $('m3').textContent = '';
+  atual = esconder($('t').value, $('n').value.split('\n'));
+  $('saida').replaceChildren(...atual.texto.split(/(\[[A-Z]+ \d+\])/).map((x, i) => { if (i % 2 === 0) return document.createTextNode(x); const m = document.createElement('mark'); m.textContent = x; return m; }));
+  $('m2').textContent = (atual.trocas ? plural(atual.trocas, 'dado escondido', 'dados escondidos') : 'Nenhum dado escondido') + (atual.suspeitos.length ? `. Falta olhar ${plural(atual.suspeitos.length, 'item em laranja', 'itens em laranja')}.` : '. Leia o texto antes de copiar.');
+  const o = $('olho'); o.replaceChildren(); atual.avisos.forEach(a => { const p = document.createElement('p'); p.textContent = a; o.append(p); });
+  if (atual.suspeitos.length) { const p = document.createElement('p'); p.textContent = 'Olhe estes. Se for o nome de alguém ou um número que identifica, toque para esconder. Nome sozinho, como Joana, eu não acho:'; o.append(p); atual.suspeitos.slice(0, 40).forEach(s => { const b = document.createElement('button'); b.textContent = s; b.onclick = () => { $('n').value = ($('n').value.trim() + '\n' + s).trim(); mostrar(); }; o.append(b); }); }
+}
+async function copiar(txt, msg) { try { await navigator.clipboard.writeText(txt); msg.textContent = 'Copiado.'; } catch { msg.textContent = 'O navegador não deixou copiar. Selecione o texto e copie.'; } }
+$('ir').onclick = () => { if (!$('t').value.trim()) { $('m2').textContent = 'Cole um texto no passo 1.'; return; } mostrar(); $('saida').focus(); };
+$('ex').onclick = () => { $('t').value = EX; $('n').value = 'Maria Aparecida Souza\nJoão Batista Reis\nTereza Lima'; mostrar(); };
+$('copia').onclick = () => atual ? copiar(RECADO + atual.texto, $('m2')) : ($('m2').textContent = 'Primeiro, toque em Esconder.');
+$('volta').onclick = () => { if (!atual) { $('m3').textContent = 'Primeiro, esconda um texto no passo 1.'; return; } const v = devolver($('r').value, atual.chave); $('r').value = v.texto; $('m3').textContent = `${plural(v.trocas, 'dado voltou', 'dados voltaram')}.` + (v.faltou.length ? ` Não reconheci ${v.faltou.join(', ')}. Confira se a IA inventou.` : v.trocas ? '' : ' Não achei etiqueta na resposta. Confira se a IA mudou os colchetes.'); };
+$('copia2').onclick = () => copiar($('r').value, $('m3'));
+</script></body></html>

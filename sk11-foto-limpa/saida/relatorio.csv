@@ -1,0 +1,9 @@
+foto,olhada,arquivo,avisos
+bolsa.jpg,inteira,inteira/bolsa.jpg,recorte incerto em 7%
+bolsa.jpg,de-perto,de-perto/bolsa.jpg,recorte incerto em 5%
+cafe.jpg,inteira,inteira/cafe.jpg,"produto pequeno, 406 px"
+cafe.jpg,de-perto,de-perto/cafe.jpg,"produto pequeno, 406 px"
+caneca.jpg,inteira,inteira/caneca.jpg,"encosta na borda da foto; recorte incerto em 9%; produto pequeno, 456 px"
+caneca.jpg,de-perto,de-perto/caneca.jpg,"produto pequeno, 427 px"
+copo.jpg,inteira,inteira/copo.jpg,encosta na borda da foto
+copo.jpg,de-perto,de-perto/copo.jpg,encosta na borda da foto

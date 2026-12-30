@@ -1,0 +1,8 @@
+Associação de moradores, mutirão do telhado. Texto de treino, com pessoas e números inventados.
+
+Maria Aparecida Souza, CPF 529.982.247-25, (27) 99999-1234, combinou R$ 150,00 e pagou R$ 50,00 em 10/12/2026.
+João Batista Reis, CPF 111.444.777-35, joao.reis@exemplo.com.br, combinou R$ 150,00 e pagou tudo em 12/12/2026.
+Tereza Lima, CPF 390.533.447-05, (27) 98888-4321, CEP 29010-120, combinou R$ 200,00 e não pagou.
+A dona Maria avisou que paga o resto no dia 05/01/2027, pelo Pix maria.souza@exemplo.com.br.
+O telhado custou R$ 480,00. A loja é a de CNPJ 11.222.333/0001-81.
+O marido da presidente vai falar com quem falta.

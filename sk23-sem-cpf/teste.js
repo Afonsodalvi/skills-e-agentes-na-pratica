@@ -1,0 +1,38 @@
+const test = require('node:test'), a = require('node:assert/strict'), { esconder, devolver, cpfOk, luhn } = require('./motor.js');
+const e = (t, n) => esconder(t, n).texto, volta = (t, n) => { const r = esconder(t, n); return devolver(r.texto, r.chave).texto; };
+const casos = l => { for (const [t, r, n] of l) a.equal(e(t, n), r, t); };
+test('cada tipo vira etiqueta', () => casos([['CPF 529.982.247-25', 'CPF [CPF 1]'], ['cpf 52998224725.', 'cpf [CPF 1].'], ['529.982.247-99', '[CPF 1]'], ['fale com a.b+c@loja.com.br!', 'fale com [EMAIL 1]!'],
+  ['(27) 99999-1234', '[TELEFONE 1]'], ['27999991234', '[TELEFONE 1]'], ['+55 27 99999-1234', '[TELEFONE 1]'], ['+55 (27) 3333-1234', '[TELEFONE 1]'], ['ligue 99999-1234', 'ligue [TELEFONE 1]'], ['CEP 29010-120', 'CEP [CEP 1]'],
+  ['11.222.333/0001-81', '[CNPJ 1]'], ['12.ABC.345/01DE-35', '[CNPJ 1]'], ['4111 1111 1111 1111', '[CARTAO 1]'], ['RG 12.345.678-9', 'RG [RG 1]'], ['placa BRA2E19', 'placa [PLACA 1]'], ['pix 123e4567-e89b-12d3-a456-426614174000', 'pix [PIX 1]']]));
+const REVISOR = [['João, tel 999991234, deve', 'João, tel [TELEFONE 1], deve'], ['CEP 29010120, Vitória', 'CEP [CEP 1], Vitória'], ['CNPJ 11222333000181, loja', 'CNPJ [CNPJ 1], loja'], ['tel 99999 1234, casa', 'tel [TELEFONE 1], casa'],
+  ['RG 12345678, SSP', 'RG [RG 1], SSP'], ['CPF 529.982.247–25, (27) 99999–1234', 'CPF [CPF 1], [TELEFONE 1]'], ['529.982.247‑25', '[CPF 1]'], ['RG 1.234.567, deve', 'RG [RG 1], deve'], ['RG MG-12.345.678', 'RG [RG 1]'],
+  ['(27) 99999-1234/98888-4321', '[TELEFONE 1]/[TELEFONE 2]'], ['99999-1234/98888-4321', '[TELEFONE 1]/[TELEFONE 2]'], ['529.982.\n247-25', '[CPF 1]'], ['529.982.247/25', '[CPF 1]'], ['27/99999-1234', '[TELEFONE 1]'], ['BRA 2E19 e bra2e19', '[PLACA 1] e [PLACA 1]'],
+  ['joão.reis@exemplo.com.br', '[EMAIL 1]'], ['joao.reis @ exemplo.com.br', '[EMAIL 1]'], ['CPF\u00a0529.982.247-25', 'CPF [CPF 1]'], ['(27) 99999-1234/3333-4444', '[TELEFONE 1]/[TELEFONE 2]'], ['(27) 3333-1234 ou 98888-4321', '[TELEFONE 1] ou [TELEFONE 2]']];
+test('formatos que a revisão independente achou', () => casos(REVISOR));
+const FICA = ['R$ 1.850,00 em 10/01/2027', 'total de 2.365 reais', 'das 14:30 às 18h', 'nota 2026-12-27', '12 x 199,90', 'artigo 1.234', 'R$ 12.345.678,90', 'pedido 48213', '30/04/2026 a 30/05/2026',
+  'Empresa X, 2019-2022', 'pedido 4821390571', 'de 1000-2000 reais', 'horário 0900-1800', 'lote 1234-5678', 'ISO-9001 e NBR-9050', 'prazo DEZ2026', 'Lei 8.245/1991', 'versão 3.12.4', 'Aberto das 8h30 às 9h45', 'reunião das 7h15', 'durou por 1h20', 'REUNIÃO DAS 7H15', 'processo 0001234-56.2026.8.08.0024'];
+test('valor, data, hora, período e código ficam', () => { for (const t of FICA) a.equal(e(t), t); });
+test('na dúvida, fica laranja', () => { for (const [t, x] of [['João, 999991234, deve R$ 50,00', '999991234'], ['conta 1234567, ag 0001', '1234567'], ['pedido 4821390571', '4821390571'], ['fixo 3333-1234, casa', '3333-1234'], ['JOSÉ DA SILVA, deve', 'JOSÉ DA SILVA'], ['carro ABC-1234', 'ABC-1234'], ['carro ABC1234, azul', 'ABC1234'], ['carro ABC 1234', 'ABC 1234'], ['carro abc-1234', 'abc-1234'], ['doc 1.234.567 SSP', '1.234.567'], ['Falei com Maria A. Souza hoje', 'Maria A. Souza']]) a.ok(esconder(t).suspeitos.includes(x), `${t} → ${esconder(t).suspeitos}`); });
+test('valor, data e período não ficam laranja', () => { for (const t of ['pagou R$ 1500,00 em 10/12/2026', 'de 2019-2022', 'R$ 12.345.678,90', 'total 1.500.000,00', 'dia 2026-12-27']) a.deepEqual(esconder(t).suspeitos, [], t); });
+test('o mesmo dado recebe a mesma etiqueta', () => a.equal(e('529.982.247-25 e 52998224725 e 111.444.777-35'), '[CPF 1] e [CPF 1] e [CPF 2]'));
+test('nome inteiro, sem acento, e o primeiro nome sozinho', () => casos([['José da Silva, JOSE DA SILVA, seu José pagou. A silvana ficou.', '[PESSOA 1], [PESSOA 1], seu [PESSOA 1] pagou. A silvana ficou.', ['José da Silva']], ['Rosa comprou uma rosa', '[PESSOA 1] comprou uma rosa', ['Rosa Lima']]]));
+test('pessoa de fora da lista não vira outra', () => {
+  const r = esconder('Maria Oliveira deve R$ 300,00. Carlos Souza deve R$ 80,00.', ['Maria Aparecida Souza']);
+  a.equal(r.texto, 'Maria Oliveira deve R$ 300,00. Carlos Souza deve R$ 80,00.'); a.deepEqual(r.suspeitos, ['Maria Oliveira', 'Carlos Souza']);
+  a.equal(volta('Pedro Santos mora em Santos.', ['Pedro Santos']), 'Pedro Santos mora em Santos.'); a.equal(volta('Maria A. Souza deve', ['Maria Aparecida Souza']), 'Maria A. Souza deve');
+});
+test('primeiro nome repetido ganha etiqueta própria e volta', () => { const r = esconder('Maria Lima e Maria Souza. A Maria pagou. Hoje Maria ligou.', ['Maria Lima', 'Maria Souza']);
+  a.equal(r.texto, '[PESSOA 1] e [PESSOA 2]. A [NOME 1] pagou. Hoje [NOME 1] ligou.'); a.equal(r.avisos.length, 1); a.equal(devolver(r.texto, r.chave).texto, 'Maria Lima e Maria Souza. A Maria pagou. Hoje Maria ligou.'); });
+test('nome dentro de outro', () => a.equal(e('Ana Reis e Ana Reis Lima', ['Ana Reis', 'Ana Reis Lima']), '[PESSOA 1] e [PESSOA 2]'));
+test('devolve, mesmo com a etiqueta mexida', () => { const r = esconder('João Reis, 529.982.247-25', ['João Reis']); for (const x of ['[PESSOA 1]', '[pessoa 1]', '(PESSOA 1)', '[PESSOA1]', '[PESSOA_1]', '[ PESSOA 1 ]', 'PESSOA 1']) a.equal(devolver(`Oi, ${x}!`, r.chave).texto, 'Oi, João Reis!', x); a.deepEqual(devolver('[CPF 9]', r.chave).faltou, ['[CPF 9]']); a.equal(devolver('O CPF 529 e a pessoa 1 da fila', r.chave).trocas, 0); });
+test('ida e volta sem perder nada', () => { for (const t of ['Ana Reis (27) 99999-1234, ana@x.com, 529.982.247-25, CEP 29010-120.\nR$ 90,00.', 'Ana Reis Moura não é Ana Reis. CPF 52998224725.']) a.equal(volta(t, ['Ana Reis']), t); });
+test('muitas etiquetas', () => { const t = Array.from({ length: 1500 }, (_, i) => `c${i}@x.com`).join(' '); a.equal(volta(t), t); });
+test('texto que já tem etiqueta gera aviso', () => a.equal(esconder('veja [CPF 1]').avisos.length, 1));
+test('revisão no macOS: placa com H, perfil e registro de profissão', () => {
+  casos([['placa BRA 2H19, prata', 'placa [PLACA 1], prata'], ['placa: bra 2h19', 'placa: [PLACA 1]'], ['Placa ABC 1234', 'Placa [PLACA 1]'], ['a placa das 7h15', 'a placa das 7h15'], ['joao.reis @exemplo.com.br', '[EMAIL 1]'], ['siga @maria.souza hoje', 'siga @maria.souza hoje'], ['JOAO@ GMAIL.COM', '[EMAIL 1]'], ['joao@ empresa.me', '[EMAIL 1]'], ['MARIA.SOUZA @HOTMAIL.COM', '[EMAIL 1]'], ['joao @empresa.io', '[EMAIL 1]'], ['joao @usp.edu.ar', '[EMAIL 1]'], ['placa SEX 1234', 'placa [PLACA 1]'], ['carro BRA 2H19', 'carro BRA 2H19']]);
+  for (const [t, x] of [['carro BRA 2H19, prata', 'BRA 2H19'], ['insta: @mariasouza', '@mariasouza'], ['siga @maria.souza_85.', '@maria.souza_85'], ['CRM 12345 ES', 'CRM 12345'], ['OAB/ES 12.345', 'OAB/ES 12.345'], ['crm 12345', 'crm 12345'], ['OAB-RJ sob o nº 123.456', 'OAB-RJ sob o nº 123.456'], ['CRM SP nº 123456', 'CRM SP nº 123456'], ['CREFITO 12345', 'CREFITO 12345']]) a.deepEqual(esconder(t).suspeitos, [x], t);
+  for (const t of ['aberto DAS 7H15', 'SEG 7H30 e SEX 9H00', 'aviso para @todos', 'reunião @ 14h', 'custa 3 reais @ unidade', 'ate ATE 9H00', 'dia DIA 7H30', 'CRM com 3.500 contatos', 'no CRM, 2500 leads', 'OAB em 2026', '@TODOS']) a.deepEqual(esconder(t).suspeitos, [], t);
+  a.equal(volta('placa BRA 2H19 e @mariasouza'), 'placa BRA 2H19 e @mariasouza');
+});
+test('contas dos dígitos', () => { a.ok(cpfOk('52998224725') && !cpfOk('11111111111') && !cpfOk('52998224724') && luhn('4111111111111111') && !luhn('4111111111111112')); });
+test('nome e número com hífen na lista', () => { casos([['Ana Lima-Costa pagou', '[PESSOA 1] pagou', ['Ana Lima-Costa']], ['fixo 3333-1234, conta 12345-6', 'fixo [PESSOA 1], conta 12345-6', ['3333-1234']], ['a+b (c) d/e [f]', '[PESSOA 1]', ['a+b (c) d/e [f]']]]); });

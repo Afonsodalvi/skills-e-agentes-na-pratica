@@ -39,7 +39,12 @@ Projetos das aulas SK do curso **Agentes de IA sem Mistério**, de Afonso Dalvi.
 
 | Aula | Projeto | Onde abre | Pasta |
 |---|---|---|---|
+| SK.11 | **Fundo branco sem estúdio** · Um programa que troca o fundo das fotos de produto por branco, no seu computador. | Python 3.12, exemplo no navegador | [sk11-foto-limpa](sk11-foto-limpa) |
 | SK.13 | **“Não achei” não é “não tem”** · Uma fila que mostra qual falha de segurança do seu projeto consertar primeiro. | Python 3.12, exemplo no navegador | [sk13-fila-de-conserto](sk13-fila-de-conserto) |
+| SK.14 | **Sete de sete e o texto cortado** · Um programa que corta um Reel pela frase e mostra todas as legendas antes de você postar. | Python, Node e FFmpeg | [sk14-reel](sk14-reel) |
+| SK.15 | **Nota cem e não cabe no celular** · Uma página com nota 100 que não dava para usar no celular, antes e depois do conserto, e o pedido para o agente medir a sua. | Navegador, agente opcional | [sk15-checkup](sk15-checkup) |
+| SK.23 | **A IA não precisa do CPF** · Uma página que troca nome, CPF e telefone por etiquetas antes de você colar o texto na IA, e depois põe os dados de volta. | Navegador | [sk23-sem-cpf](sk23-sem-cpf) |
+| SK.24 | **A tarja preta não apaga** · Uma página que mostra o que ficou embaixo da tarja de um PDF e faz uma cópia sem isso. | Navegador | [sk24-tarja](sk24-tarja) |
 
 ## O que tem em cada lugar
 
@@ -54,7 +59,7 @@ Projetos das aulas SK do curso **Agentes de IA sem Mistério**, de Afonso Dalvi.
 
 ## Para rodar os programas
 
-Instale o [Python](https://www.python.org/downloads/) 3.10 ou mais novo. A SK.13 pede o 3.12 e não precisa de nenhum pacote. No Mac ou Linux, dentro da pasta que você extraiu:
+Instale o [Python](https://www.python.org/downloads/) 3.10 ou mais novo. A SK.11 e a SK.13 pedem o 3.12. A SK.11 tem o seu próprio `requirements.txt`, dentro da pasta dela, e a SK.13 e a SK.14 não precisam de nenhum pacote de Python. No Mac ou Linux, dentro da pasta que você extraiu:
 
 ```bash
 python3 -m venv .venv
@@ -62,7 +67,7 @@ source .venv/bin/activate
 python3 -m pip install -r requirements.txt
 ```
 
-No Windows, crie o ambiente com `python -m venv .venv`, ative com `.venv\Scripts\activate` e troque `python3` por `python`. Os testes foram rodados em Linux, em 26/12/2026.
+No Windows, crie o ambiente com `python -m venv .venv`, ative com `.venv\Scripts\activate` e troque `python3` por `python`. Os testes foram rodados em Linux, em 26/12/2026. Da SK.11 em diante, o `README.md` ou o `laudo.md` de cada pasta diz onde e quando.
 
 ## Antes de instalar qualquer skill
 
@@ -70,4 +75,4 @@ Os projetos abrem e funcionam sem instalar nenhuma skill. Uma skill pode mandar 
 
 ## Dados e licenças
 
-Os dados são públicos ou de treino, e a origem está na pasta de cada aula. As skills são de terceiros e não vêm copiadas aqui, com três exceções: o agente Research Synthesist, o conferidor do Redator Adversarial Plus e a biblioteca Chart.js. As licenças estão em [licencas](licencas) e em [sk08-redator/LICENSE](sk08-redator/LICENSE).
+Os dados são públicos ou de treino, e a origem está na pasta de cada aula. As skills são de terceiros e não vêm copiadas aqui, com quatro exceções: o agente Research Synthesist, o conferidor do Redator Adversarial Plus, a biblioteca Chart.js e o leitor de PDF pdf.js, que vai dentro da página da SK.24. As licenças estão em [licencas](licencas) e em [sk08-redator/LICENSE](sk08-redator/LICENSE).
